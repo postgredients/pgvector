@@ -2,6 +2,7 @@
 EXTENSION = vector pgvector
 EXTVERSION = 0.8.7
 EXTENSION_BUILD = vector
+.DEFAULT_GOAL := all
 
 # Build as pgvector.so so that existing clusters (probin = '$libdir/pgvector')
 # continue to work without any catalog changes after package upgrade.
@@ -17,8 +18,8 @@ TESTS = $(wildcard test/sql/*.sql)
 REGRESS = $(patsubst test/sql/%.sql,%,$(TESTS))
 REGRESS_OPTS = --inputdir=test --load-extension=$(EXTENSION_BUILD)
 
-# To compile for portability, run: make OPTFLAGS=""
-OPTFLAGS = -march=native
+# Enable host-specific optimizations with: make OPTFLAGS="-march=native"
+OPTFLAGS =
 
 # Mac ARM doesn't always support -march=native
 ifeq ($(shell uname -s), Darwin)
@@ -76,6 +77,7 @@ include $(PGXS)
 install: install-vector-lib-symlink
 .PHONY: install-vector-lib-symlink
 install-vector-lib-symlink:
+	$(MKDIR_P) '$(DESTDIR)$(pkglibdir)'
 	ln -sf pgvector$(DLSUFFIX) '$(DESTDIR)$(pkglibdir)/vector$(DLSUFFIX)'
 
 # for Mac

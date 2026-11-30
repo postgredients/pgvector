@@ -8,7 +8,15 @@ override_dh_auto_test:
 	# nothing to do here, see debian/tests/* instead
 
 override_dh_auto_install:
-	+export PG_SUPPORTED_VERSIONS=pgdg && pg_buildext loop pgvector-%v
+	+$(MAKE) clean
+	+set -e; for version in $$(PG_SUPPORTED_VERSIONS=pgdg pg_buildext supported-versions); do \
+		if [ "$$version" -ge 17 ]; then \
+			package="postgresql-$$version-pgvector"; \
+		else \
+			package="pgvector-$$version"; \
+		fi; \
+		PG_SUPPORTED_VERSIONS=$$version pg_buildext loop "$$package"; \
+	done
 
 override_dh_auto_clean:
 	+pg_buildext clean build-%v

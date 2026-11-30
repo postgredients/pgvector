@@ -26,7 +26,12 @@ Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, postgresql-16
 Description: Open-source vector similarity search for PostgreSQL
 
-Package: pgvector-17
+Package: postgresql-17-pgvector
 Architecture: any
 Depends: ${shlibs:Depends}, ${misc:Depends}, postgresql-17
+Description: Open-source vector similarity search for PostgreSQL
+
+Package: postgresql-18-pgvector
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, postgresql-18
 Description: Open-source vector similarity search for PostgreSQL
